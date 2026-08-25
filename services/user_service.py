@@ -63,6 +63,19 @@ class UserService:
         except Exception as e:
             return False, f"Error al guardar el usuario: {str(e)}"
 
+    def login(self, username: str, password: str):
+        """
+        Autenticación de usuario.
+        Retorna (éxito, mensaje, user_o_None)
+        """
+        if not username or not password:
+            return False, "Debe ingresar usuario y contraseña.", None
+
+        user = self.repository.authenticate(username, password)
+        if user:
+            return True, f"Bienvenido/a {user.full_name}", user
+        return False, "Usuario o contraseña incorrectos.", None
+
     def get_all_users(self):
         return self.repository.get_all()
 

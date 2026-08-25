@@ -98,3 +98,15 @@ class UserRepository:
             created_at=datetime.fromisoformat(row["created_at"]),
             is_active=bool(row["is_active"])
         )
+    
+    def authenticate(self, username: str, password: str):
+        """Valida usuario y contraseña. Retorna el User si es correcto, None si no."""
+        user = self.get_by_username(username)
+        if not user or not user.is_active:
+            return None
+
+        import hashlib
+        password_hash = hashlib.sha256(password.encode("utf-8")).hexdigest()
+        if user.password_hash == password_hash:
+            return user
+        return None
